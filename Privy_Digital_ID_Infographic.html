@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privy ID & Digital ID — Interactive Reference</title>
+<style>
+  :root {
+    --navy: #0A2540;
+    --navy-2: #122E5A;
+    --blue: #1A7FE8;
+    --blue-light: #EFF6FF;
+    --blue-50: #F5F9FF;
+    --teal: #00B5AD;
+    --green: #16A34A;
+    --green-light: #DCFCE7;
+    --grey: #6B7280;
+    --grey-light: #F3F4F6;
+    --grey-border: #E5E7EB;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --bg: #FAFBFD;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --text-2: #475569;
+    --shadow: 0 1px 3px rgba(10,37,64,0.06), 0 4px 12px rgba(10,37,64,0.04);
+    --shadow-lg: 0 4px 16px rgba(10,37,64,0.08), 0 12px 32px rgba(10,37,64,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--blue) 140%);
+    color: white;
+    padding: 72px 0 88px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,127,232,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  header.hero .eyebrow {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #93C5FD;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  header.hero h1 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  header.hero p.lead {
+    font-size: 18px;
+    color: #C7DCF4;
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  header.hero .meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #93C5FD;
+  }
+  header.hero .meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Nav */
+  nav.sticky {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--grey-border);
+    z-index: 100;
+  }
+  nav.sticky ul {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 12px 0;
+    scrollbar-width: thin;
+  }
+  nav.sticky a {
+    padding: 8px 14px;
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sticky a:hover { background: var(--blue-light); color: var(--blue); }
+
+  /* Sections */
+  section { padding: 64px 0; border-bottom: 1px solid var(--grey-border); }
+  section:last-child { border-bottom: none; }
+  section h2 {
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  section .section-lead {
+    color: var(--text-2);
+    font-size: 16px;
+    margin-bottom: 36px;
+    max-width: 780px;
+  }
+  section .section-eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* Trust level cards */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .trust-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid var(--grey-border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .trust-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .trust-card .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .trust-card.vt .badge { background: var(--green-light); color: #15803D; }
+  .trust-card.vut .badge { background: var(--grey-light); color: #475569; }
+  .trust-card.unv .badge { background: var(--red-light); color: #B91C1C; }
+  .trust-card .check {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+  }
+  .trust-card.vt .check { background: var(--green); }
+  .trust-card.vut .check { background: var(--grey); }
+  .trust-card.unv .check { background: var(--red); }
+  .trust-card h3 { font-size: 22px; color: var(--navy); margin-bottom: 8px; }
+  .trust-card .acronym { color: var(--text-2); font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+  .trust-card .desc { color: var(--text-2); font-size: 14px; margin-bottom: 16px; }
+  .trust-card .stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--blue-50);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+  .trust-card .stat .label { color: var(--text-2); }
+  .trust-card .stat .value { color: var(--navy); font-weight: 700; }
+  .trust-card .level-pill {
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Tabs */
+  .tab-group { background: var(--card); border-radius: var(--radius); border: 1px solid var(--grey-border); box-shadow: var(--shadow); overflow: hidden; }
+  .tabs {
+    display: flex;
+    background: var(--blue-50);
+    border-bottom: 1px solid var(--grey-border);
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 14px 22px;
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--blue);
+    background: var(--card);
+    font-weight: 600;
+  }
+  .tab:hover:not(.active) { color: var(--navy); }
+  .tab-panel { padding: 28px; display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Flow steps */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: stretch;
+    margin: 14px 0;
+  }
+  .flow-step {
+    background: var(--blue-50);
+    border: 1px solid #DBEAFE;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    flex: 1;
+    min-width: 140px;
+    font-size: 13px;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+  }
+  .flow-step.optional { background: #F8F9FB; border-color: var(--grey-border); border-style: dashed; }
+  .flow-step.success { background: var(--green-light); border-color: #BBF7D0; }
+  .flow-step.fail { background: var(--red-light); border-color: #FECACA; }
+  .flow-step .step-label { font-size: 10px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; }
+  .flow-step.optional .step-label { color: var(--grey); }
+  .flow-step.success .step-label { color: #15803D; }
+  .flow-step.fail .step-label { color: #B91C1C; }
+  .flow-arrow {
+    align-self: center;
+    color: var(--blue);
+    font-size: 20px;
+    padding: 0 8px;
+    font-weight: 700;
+  }
+
+  /* Path cards (the 4 VUT paths etc.) */
+  .path-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .path-card {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .path-card .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .path-card h4 { color: var(--navy); margin-bottom: 6px; font-size: 16px; }
+  .path-card .path-meta { color: var(--text-2); font-size: 12px; margin-bottom: 12px; }
+  .path-card p, .path-card li { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .path-card ul { padding-left: 18px; margin-top: 8px; }
+  .path-card .tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-top: 6px;
+  }
+  .path-card .tag.danger { background: var(--red-light); color: #B91C1C; }
+  .path-card .tag.warn { background: var(--amber-light); color: #92400E; }
+  .path-card .tag.success { background: var(--green-light); color: #15803D; }
+
+  /* Dimension matrix */
+  .matrix-intro {
+    background: var(--blue-50);
+    border-left: 3px solid var(--blue);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 28px;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .matrix-intro strong { color: var(--blue); }
+  .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .dim {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .dim h4 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dim .dim-icon { width: 28px; height: 28px; background: var(--blue-light); color: var(--blue); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+  .dim .dim-sub { color: var(--text-2); font-size: 12px; margin-bottom: 14px; }
+  .dim-values { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .dim-val {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--grey-light);
+    color: var(--navy);
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .dim-val.vt { background: var(--green-light); color: #15803D; }
+  .dim-val.vut { background: var(--grey-light); color: #475569; }
+  .dim-val.unv { background: var(--red-light); color: #B91C1C; }
+  .dim-val.valid { background: var(--green-light); color: #15803D; }
+  .dim-val.revoked { background: var(--red-light); color: #B91C1C; }
+  .dim-val.expired { background: var(--amber-light); color: #92400E; }
+  .dim-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Numbers */
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat-big {
+    background: linear-gradient(135deg, var(--card) 0%, var(--blue-50) 100%);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-big .num-big { font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 6px; letter-spacing: -1px; }
+  .stat-big .label-big { font-size: 14px; color: var(--text-2); margin-bottom: 4px; }
+  .stat-big .source-big { font-size: 12px; color: var(--blue); font-weight: 600; }
+  .stat-big.vt { border-top: 3px solid var(--green); }
+  .stat-big.vut { border-top: 3px solid var(--grey); }
+  .stat-big.unv { border-top: 3px solid var(--red); }
+
+  /* Initiative cards */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 36px; }
+  .pillar {
+    background: linear-gradient(140deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::after {
+    content: "";
+    position: absolute;
+    right: -40px; bottom: -40px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(26,127,232,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .pillar .pillar-num { font-size: 13px; color: #93C5FD; font-weight: 600; margin-bottom: 8px; }
+  .pillar h3 { font-size: 18px; margin-bottom: 8px; }
+  .pillar p { font-size: 13px; color: #C7DCF4; line-height: 1.55; }
+
+  .initiative {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .initiative-header {
+    padding: 20px 24px;
+    background: var(--blue-50);
+    border-bottom: 1px solid var(--grey-border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .initiative-header .pn {
+    background: var(--blue);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .initiative-header h3 { color: var(--navy); font-size: 17px; }
+  .initiative-body { padding: 24px; }
+  .initiative-body h5 { color: var(--navy); font-size: 14px; margin-bottom: 8px; margin-top: 16px; }
+  .initiative-body h5:first-child { margin-top: 0; }
+  .initiative-body p, .initiative-body li { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+  .initiative-body ul { padding-left: 20px; }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .approach {
+    background: var(--blue-50);
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--blue);
+  }
+  .approach h6 { color: var(--navy); font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+  .approach p { font-size: 13px; }
+
+  /* Issue callout */
+  .issue {
+    background: #FFF8F1;
+    border: 1px solid #FED7AA;
+    border-left: 4px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .issue h4 { color: #92400E; margin-bottom: 8px; font-size: 16px; }
+  .issue p { color: #78350F; font-size: 14px; line-height: 1.6; }
+  .issue .ex {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-2);
+    font-family: ui-monospace, "SF Mono", monospace;
+    border: 1px solid #FED7AA;
+  }
+  .issue .fix-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: #15803D;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  /* Recovery paths */
+  .recovery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .recovery {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .recovery .recovery-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .recovery .from { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--grey-light); color: var(--text-2); font-weight: 600; }
+  .recovery .arrow { color: var(--blue); font-size: 14px; }
+  .recovery .to { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--green-light); color: #15803D; font-weight: 600; }
+  .recovery h4 { color: var(--navy); font-size: 15px; margin-bottom: 8px; }
+  .recovery p { color: var(--text-2); font-size: 13px; line-height: 1.55; }
+  .recovery ul { padding-left: 18px; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+  .recovery li { margin-bottom: 4px; }
+
+  /* Glossary */
+  .glossary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .glossary-item {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+  }
+  .glossary-item dt { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .glossary-item dd { color: var(--text-2); font-size: 13px; line-height: 1.55; }
+  .glossary-item .original { color: var(--blue); font-style: italic; font-weight: 500; font-size: 12px; }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: #93C5FD;
+    padding: 36px 0;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header.hero h1 { font-size: 32px; }
+    .trust-grid, .stats-grid, .pillars, .recovery-grid, .dim-grid, .path-grid, .glossary { grid-template-columns: 1fr; }
+    .approach-grid { grid-template-columns: 1fr; }
+    section { padding: 44px 0; }
+    section h2 { font-size: 24px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+
+  /* Helpers */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: var(--blue-light);
+    color: var(--blue);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .pill.green { background: var(--green-light); color: #15803D; }
+  .pill.red { background: var(--red-light); color: #B91C1C; }
+  .pill.amber { background: var(--amber-light); color: #92400E; }
+  .pill.grey { background: var(--grey-light); color: #475569; }
+
+  /* Combo matrix */
+  table.combo {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  table.combo th, table.combo td {
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--grey-border);
+    border-right: 1px solid var(--grey-border);
+  }
+  table.combo th { background: var(--blue-50); color: var(--navy); font-weight: 600; }
+  table.combo td:first-child, table.combo th:first-child { text-align: left; font-weight: 600; color: var(--navy); }
+  table.combo .yes { color: var(--green); font-weight: 700; }
+  table.combo .no { color: var(--grey); }
+  table.combo .note { font-size: 11px; color: var(--text-2); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Privy Product Reference · April 2026</div>
+    <h1>Privy ID & Privy Digital ID</h1>
+    <p class="lead">A complete, interactive map of Privy's account model, trust levels, registration paths, certificate states, and the strategic initiatives driving the next chapter of Digital ID.</p>
+    <div class="meta">
+      <span>Synthesised from 4 working sessions</span>
+      <span>·</span>
+      <span>Audience: internal product & engineering</span>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky">
+  <div class="container">
+    <ul>
+      <li><a href="#trust-levels">Trust Levels</a></li>
+      <li><a href="#how-to-vt">Path to VT</a></li>
+      <li><a href="#vut-paths">VUT Paths</a></li>
+      <li><a href="#unv-types">UNV Types</a></li>
+      <li><a href="#account-levels">Account Levels</a></li>
+      <li><a href="#dimensions">Account Dimensions</a></li>
+      <li><a href="#registration">Registration Flows</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#recovery">Recovery Paths</a></li>
+      <li><a href="#contact-changes">Contact Status Changes</a></li>
+      <li><a href="#issues">Known Issues</a></li>
+      <li><a href="#initiatives">Strategic Initiatives</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Trust Levels -->
+<section id="trust-levels">
+  <div class="container">
+    <div class="section-eyebrow">Foundation</div>
+    <h2>The Three Trust Levels</h2>
+    <p class="section-lead">Every Privy account sits at one of three trust levels. The level determines what kind of digital certificate the user gets and how much Privy can vouch for them.</p>
+
+    <div class="trust-grid">
+      <div class="trust-card vt">
+        <div class="level-pill">LEVEL 2</div>
+        <span class="badge"><span class="check"></span> Verified Trusted</span>
+        <h3>VT</h3>
+        <div class="acronym">Green checkmark in UI</div>
+        <div class="desc">The gold standard. Identity has been fully verified by Privy: KTP captured, OCR validated, biometrics matched via liveness, contact verified, and confirmed against Dukcapil with a passing manual eyeballing review.</div>
+        <div class="stat">
+          <span class="label">Total users</span>
+          <span class="value">1.7M</span>
+        </div>
+      </div>
+
+      <div class="trust-card vut">
+        <div class="level-pill">LEVEL 2</div>
+        <span class="badge"><span class="check"></span> Verified Untrusted</span>
+        <h3>VUT</h3>
+        <div class="acronym">Grey checkmark in UI</div>
+        <div class="desc">Identity data exists but at least one verification step did not complete or was performed by a third party. Still issued a digital certificate, but with a lower assurance level.</div>
+        <div class="stat">
+          <span class="label">Total users</span>
+          <span class="value">52M</span>
+        </div>
+      </div>
+
+      <div class="trust-card unv">
+        <div class="level-pill">LEVEL 1</div>
+        <span class="badge"><span class="check"></span> Unverified</span>
+        <h3>UNV</h3>
+        <div class="acronym">No verification badge</div>
+        <div class="desc">Account exists with email verified, but identity (KTP/biometrics/Dukcapil) has not been validated. Signs documents using Privy's own Entrust certificate, not a personal one.</div>
+        <div class="stat">
+          <span class="label">Total users</span>
+          <span class="value">~300K</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Path to VT -->
+<section id="how-to-vt">
+  <div class="container">
+    <div class="section-eyebrow">Verification flow</div>
+    <h2>How a User Reaches VT</h2>
+    <p class="section-lead">Today, VT can only be earned through the mobile app. The flow combines client-side capture with server-side validation against Dukcapil and a manual eyeballing step.</p>
+
+    <div class="tab-group">
+      <div class="tabs">
+        <button class="tab active" data-tab="vt-mobile">Mobile App Flow (only path to VT)</button>
+        <button class="tab" data-tab="vt-backend">Backend Validation</button>
+      </div>
+
+      <div class="tab-panel active" id="vt-mobile">
+        <p style="color: var(--text-2); margin-bottom: 18px;">All steps run in the Privy mobile app. NFC is optional because device support and connectivity vary.</p>
+        <div class="flow">
+          <div class="flow-step"><span class="step-label">Step 1</span>KTP capture<br><small>Photo of national ID card</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">Step 2</span>OCR check<br><small>Read & validate fields</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">Step 3</span>Selfie + Liveness<br><small>Face capture for compare</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">Step 4</span>Face compare<br><small>Selfie vs KTP photo</small></div>
+        </div>
+        <div class="flow" style="margin-top: 8px;">
+          <div class="flow-step"><span class="step-label">Step 5</span>Email OTP<br><small>Default contact verification</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step optional"><span class="step-label">Step 6 · optional</span>NFC tap on KTP<br><small>Skippable if device or connection fails</small></div>
+        </div>
+        <p style="color: var(--text-2); font-size: 13px; margin-top: 14px;">
+          <strong style="color: var(--navy);">Why email-only OTP today?</strong> Cost. Email OTP is significantly cheaper than SMS. Previously phone OTP was default.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="vt-backend">
+        <p style="color: var(--text-2); margin-bottom: 18px;">After mobile app data is collected, two backend checks decide whether the user becomes VT or falls back to VUT.</p>
+        <div class="flow">
+          <div class="flow-step"><span class="step-label">Backend 1</span>Hit Dukcapil<br><small>Cross-check identity data with Indonesia's civil registry</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">Backend 2</span>Manual eyeballing<br><small>Human reviewer validates inputs</small></div>
+        </div>
+        <div class="flow" style="margin-top: 16px;">
+          <div class="flow-step success"><span class="step-label">Pass eyeballing</span>Becomes VT<br><small>Digital certificate from KomDigi issued</small></div>
+          <div class="flow-step fail"><span class="step-label">Fail eyeballing</span>Falls to VUT<br><small>Can be recovered later via profile menu</small></div>
+        </div>
+        <p style="color: var(--text-2); font-size: 13px; margin-top: 14px;">
+          <span class="pill amber">Cost note</span> &nbsp; Each Dukcapil hit costs Rp 4,000. Future flows OCR first, eyeball second, and only hit Dukcapil after both pass — to save spend.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VUT Paths -->
+<section id="vut-paths">
+  <div class="container">
+    <div class="section-eyebrow">VUT origin</div>
+    <h2>The Four Ways a User Becomes VUT</h2>
+    <p class="section-lead">VUT is reached through four distinct paths, often grouped into three main branches because two of them share the API channel. Knowing the origin matters: it determines which data Privy holds and which recovery flow makes sense.</p>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <span class="num">1</span>
+        <h4>Mobile app flow, failed eyeballing</h4>
+        <div class="path-meta">User completed full mobile flow but the manual review didn't pass</div>
+        <p>The user went through the same steps as VT — KTP, OCR, selfie, liveness, email OTP, optional NFC, Dukcapil hit — but the manual eyeballing review flagged something. Account is created at VUT instead of VT.</p>
+        <span class="tag success">Has full data</span>
+        <span class="tag">Email OTP verified by Privy</span>
+      </div>
+
+      <div class="path-card">
+        <span class="num">2</span>
+        <h4>API registration · Privy as RA</h4>
+        <div class="path-meta">~70% of all API registrations</div>
+        <p>Demographic and biometric checks (KTP, selfie, Dukcapil, eyeballing) are performed <strong>by Privy</strong>. Phone or email may be present and OTP'd, but not always — and Privy can't be certain it wasn't the merchant who OTP'd it.</p>
+        <span class="tag">RA = Registered Authority</span>
+        <span class="tag success">Demographics + biometrics verified by Privy</span>
+        <span class="tag warn">Contact OTP not always Privy-verified</span>
+      </div>
+
+      <div class="path-card">
+        <span class="num">3</span>
+        <h4>API registration · Merchant as RA</h4>
+        <div class="path-meta">Highest-risk path — least Privy involvement</div>
+        <p>Demographic and biometric checks happen <strong>at the merchant</strong>. Privy receives only KTP photo and selfie. Dukcapil result may or may not be sent. Phone/email may exist but Privy did not OTP them. Privy still issues a digital certificate.</p>
+        <span class="tag danger">Privy receives KTP + selfie only</span>
+        <span class="tag warn">No guaranteed Dukcapil</span>
+        <span class="tag warn">No guaranteed Privy OTP</span>
+      </div>
+
+      <div class="path-card">
+        <span class="num">4</span>
+        <h4>Adunara registration by CE team</h4>
+        <div class="path-meta">Internal helpdesk-led account creation</div>
+        <p>Privy's Customer Excellence team creates the user via internal app <strong>Adunara</strong>. CE collects KTP and selfie from the user, runs eyeballing, and hits Dukcapil. Treated as VUT until contact verification is completed.</p>
+        <span class="tag">Internal app: Adunara</span>
+        <span class="tag success">Eyeballing + Dukcapil done</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNV Types -->
+<section id="unv-types">
+  <div class="container">
+    <div class="section-eyebrow">UNV origin</div>
+    <h2>The Three Types of Unverified Account</h2>
+    <p class="section-lead">UNV is not a single state. There are three different reasons a user ends up Unverified, each with a different recovery story.</p>
+
+    <div class="path-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="path-card">
+        <span class="num">1</span>
+        <h4>WNA (foreign citizen)</h4>
+        <div class="path-meta">Region detected as non-Indonesia</div>
+        <p>User downloads the Privy mobile app from outside Indonesia. The app surfaces an email field, OTPs it, and creates an Unverified account. WNA literally means foreign national.</p>
+        <span class="tag">Email OTP only</span>
+      </div>
+
+      <div class="path-card">
+        <span class="num">2</span>
+        <h4>WNI in non-Indonesia region</h4>
+        <div class="path-meta">Indonesian citizen registered while abroad</div>
+        <p>An Indonesian citizen is physically outside Indonesia (or device region is set to non-Indonesia) when registering. The system creates an Unverified account because the region isn't Indonesian.</p>
+        <span class="tag">Recoverable</span>
+      </div>
+
+      <div class="path-card">
+        <span class="num">3</span>
+        <h4>Downgraded for fraud</h4>
+        <div class="path-meta">Was VT/VUT, dropped to UNV after eyeballing flagged a fake</div>
+        <p>An account previously at VT or VUT is downgraded to UNV when manual eyeballing detects forgery (e.g. fake KTP). The user can recover by re-registering legitimately.</p>
+        <span class="tag danger">Fraud flagged</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Account Levels -->
+<section id="account-levels">
+  <div class="container">
+    <div class="section-eyebrow">Certificate authority</div>
+    <h2>Account Level → Which Certificate?</h2>
+    <p class="section-lead">Trust level maps directly to which digital certificate the user signs with. This is the core legal-product link.</p>
+
+    <table class="combo">
+      <thead>
+        <tr>
+          <th>Trust level</th>
+          <th>Account level</th>
+          <th>Certificate authority</th>
+          <th>Certificate ownership</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dim-val vt">VT</span></td>
+          <td>Level 2</td>
+          <td>KomDigi</td>
+          <td>Personal (per-user)</td>
+        </tr>
+        <tr>
+          <td><span class="dim-val vut">VUT</span></td>
+          <td>Level 2</td>
+          <td>KomDigi</td>
+          <td>Personal (per-user)</td>
+        </tr>
+        <tr>
+          <td><span class="dim-val unv">UNV</span></td>
+          <td>Level 1</td>
+          <td>Entrust</td>
+          <td>Owned by Privy — used on user's behalf</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="color: var(--text-2); font-size: 13px; margin-top: 12px;">
+      Level 1 users don't get their own certificate. When they sign a document, Privy's own Entrust certificate is applied on their behalf. Level 2 users (VT and VUT) carry a personal certificate issued under KomDigi.
+    </p>
+  </div>
+</section>
+
+<!-- Dimensions -->
+<section id="dimensions">
+  <div class="container">
+    <div class="section-eyebrow">Account model</div>
+    <h2>Five Dimensions That Describe an Account</h2>
+    <p class="section-lead">A Privy account is more than its trust level. There are five independent attributes — each can be paired and combined.</p>
+
+    <div class="matrix-intro">
+      <strong>How to read this:</strong> any account can be described by combining values across all five dimensions, e.g. a "VUT · Mobile · Email-verified · Personal cert valid · No EA cert" account.
+    </div>
+
+    <div class="dim-grid">
+      <div class="dim">
+        <h4><span class="dim-icon">①</span> Account Status</h4>
+        <div class="dim-sub">The trust level itself</div>
+        <div class="dim-values">
+          <span class="dim-val vt">VT</span>
+          <span class="dim-val vut">VUT</span>
+          <span class="dim-val unv">UNV</span>
+        </div>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">②</span> Source</h4>
+        <div class="dim-sub">Where the registration originated (or how the user is currently labelled)</div>
+        <div class="dim-values">
+          <span class="dim-val">Mobile</span>
+          <span class="dim-val">Web</span>
+          <span class="dim-val">API</span>
+          <span class="dim-val">FL (Force Lockout)</span>
+        </div>
+        <div class="dim-note">
+          Combinable with status: <strong>VUT Mobile, VUT Web, VUT API, VUT FL, UNV Mobile, UNV Web, UNV API, UNV FL.</strong> But VT can <strong>only</strong> be Mobile today — there is no VT Web, VT API, or VT FL.
+        </div>
+        <div class="dim-note" style="margin-top:8px;">
+          <strong style="color: var(--navy);">FL explained:</strong> Force Lockout is a label applied to users who haven't been verified through Privy's mobile app — e.g. a VUT user who registered via API. When that user opens the Privy mobile app, the system tags them as VUT FL and routes them into the reverification flow. Effectively, FL = "non-mobile-verified user, sent to reverify."
+        </div>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">③</span> Contact Status</h4>
+        <div class="dim-sub">Whether contact details are OTP-verified <em>by Privy</em></div>
+        <div class="dim-values">
+          <span class="dim-val valid">Phone verified</span>
+          <span class="dim-val">Phone unverified</span>
+          <span class="dim-val valid">Email verified</span>
+          <span class="dim-val">Email unverified</span>
+        </div>
+        <div class="dim-note">
+          "Verified" means Privy ran OTP and it succeeded. "Unverified" can mean OTP'd by a merchant, OTP'd by Privy but failed, or never OTP'd.
+        </div>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">④</span> Personal Certificate Status</h4>
+        <div class="dim-sub">User's own digital certificate state</div>
+        <div class="dim-values">
+          <span class="dim-val valid">Valid</span>
+          <span class="dim-val revoked">Revoked</span>
+          <span class="dim-val expired">Expired</span>
+        </div>
+        <div class="dim-note">
+          Certificates last 1 year. Expired → renew. Revoked → contact CS for reissue.
+        </div>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">⑤</span> Employee Account (EA) Cert Status</h4>
+        <div class="dim-sub">Affiliated certificate ("sertifikat terafiliasi")</div>
+        <div class="dim-values">
+          <span class="dim-val valid">Valid</span>
+          <span class="dim-val revoked">Revoked</span>
+          <span class="dim-val expired">Expired</span>
+        </div>
+        <div class="dim-note">
+          Demonstrates a user works at and represents an enterprise. Same lifecycle as personal cert: expired → renew, revoked → reissue.
+        </div>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">+</span> Entrust (separate)</h4>
+        <div class="dim-sub">Privy's own Level-1 certificate</div>
+        <div class="dim-values">
+          <span class="dim-val">Privy-owned</span>
+          <span class="dim-val">Used for UNV signers</span>
+        </div>
+        <div class="dim-note">
+          Not a per-user attribute. Held by Privy and applied automatically when an Unverified user signs a document.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Registration Flows -->
+<section id="registration">
+  <div class="container">
+    <div class="section-eyebrow">Onboarding</div>
+    <h2>Two Registration Flows</h2>
+    <p class="section-lead">Privy runs two registration flows: a long blank flow for genuinely new (or partially-known) users, and a shorter recovery flow for users who already exist at VT.</p>
+
+    <div class="tab-group">
+      <div class="tabs">
+        <button class="tab active" data-tab="reg-blank">Blank Registration (full flow)</button>
+        <button class="tab" data-tab="reg-short">Short Flow (recovery)</button>
+      </div>
+
+      <div class="tab-panel active" id="reg-blank">
+        <h5 style="color:var(--navy); margin-bottom:8px;">Who hits this flow</h5>
+        <ul style="padding-left: 20px; color: var(--text-2); font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+          <li>Totally new users with no Privy ID yet</li>
+          <li>VUT users registered via API (Privy as RA <em>and</em> Merchant as RA)</li>
+          <li>VUT users registered via Adunara by CE — needing reverification</li>
+        </ul>
+        <p style="color: var(--text-2); font-size: 13.5px; margin-bottom: 8px;">
+          <strong style="color: var(--navy);">Important nuance:</strong> users who registered via mobile and failed eyeballing do <em>not</em> go through Blank Registration. They stay logged in and are guided to update their KTP / data via a profile menu instead.
+        </p>
+        <h5 style="color:var(--navy); margin-top:18px; margin-bottom:8px;">Steps</h5>
+        <div class="flow">
+          <div class="flow-step"><span class="step-label">1</span>Name + nationality</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">2</span>NIK</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">3</span>KTP capture + OCR</div>
+        </div>
+        <div class="flow" style="margin-top:8px;">
+          <div class="flow-step"><span class="step-label">4</span>Selfie + Face compare</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step optional"><span class="step-label">5 · optional</span>NFC tap</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">6</span>Email OTP</div>
+        </div>
+        <div class="flow" style="margin-top:8px;">
+          <div class="flow-step"><span class="step-label">7</span>Hit Dukcapil</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">8</span>Eyeballing</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="reg-short">
+        <h5 style="color:var(--navy); margin-bottom:8px;">Who hits this flow</h5>
+        <p style="color: var(--text-2); font-size: 14px; margin-bottom: 16px;">
+          Users who already have a VT account but forgot they did — and pressed <strong>Sign Up</strong> instead of Login. Privy treats this as an account recovery, not a new registration.
+        </p>
+        <h5 style="color:var(--navy); margin-bottom:8px;">Steps</h5>
+        <div class="flow">
+          <div class="flow-step"><span class="step-label">1</span>Email</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">2</span>Liveness</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-label">3</span>Face compare</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step success"><span class="step-label">Done</span>Logged in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Numbers -->
+<section id="numbers">
+  <div class="container">
+    <div class="section-eyebrow">Scale today</div>
+    <h2>Where the User Base Sits</h2>
+    <p class="section-lead">Rough order-of-magnitude figures, current as of these working sessions. The strategic implication: most of the base is VUT, and most VUT came in via API.</p>
+
+    <div class="stats-grid">
+      <div class="stat-big vt">
+        <div class="num-big">1.7M</div>
+        <div class="label-big">VT users</div>
+        <div class="source-big">Mostly Mobile</div>
+      </div>
+      <div class="stat-big vut">
+        <div class="num-big">52M</div>
+        <div class="label-big">VUT users</div>
+        <div class="source-big">Mostly API</div>
+      </div>
+      <div class="stat-big unv">
+        <div class="num-big">~300K</div>
+        <div class="label-big">UNV users</div>
+        <div class="source-big">Mixed sources</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recovery -->
+<section id="recovery">
+  <div class="container">
+    <div class="section-eyebrow">Upgrades</div>
+    <h2>How Users Move Up the Trust Ladder</h2>
+    <p class="section-lead">Each VUT path has a tailored recovery flow. UNV users have narrower options. Knowing the path is essential for designing the right reverification UX.</p>
+
+    <h3 style="color: var(--navy); font-size: 18px; margin-bottom: 14px; margin-top: 8px;">VUT → VT</h3>
+    <div class="recovery-grid" style="margin-bottom: 32px;">
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">VUT (failed eyeballing)</span><span class="arrow">→</span><span class="to">VT</span>
+        </div>
+        <h4>Re-upload via profile menu</h4>
+        <p>Profile menu shows an error message → routes to CE → user uploads missing or corrected documents → verifier reviews → if OK, promoted to VT.</p>
+      </div>
+
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">VUT (Privy as RA)</span><span class="arrow">→</span><span class="to">VT</span>
+        </div>
+        <h4>Reverification flow (currently long)</h4>
+        <p>User enters reverification (today nearly identical to a brand-new registration: KTP, OCR, the lot). Some OCR'd data can be pre-filled for review. <strong>Future direction:</strong> shorten dramatically — challenge with liveness, then OTP a contact.</p>
+      </div>
+
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">VUT (Merchant as RA)</span><span class="arrow">→</span><span class="to">VT</span>
+        </div>
+        <h4>Full reverify, with on-demand OCR</h4>
+        <p>Stays as a full reverify flow. But: skip re-capturing KTP if a usable copy already exists in Privy's DB. OCR-on-demand validates the existing image; only re-prompt for KTP if quality fails.</p>
+      </div>
+
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">VUT (Adunara/CE)</span><span class="arrow">→</span><span class="to">VT</span>
+        </div>
+        <h4>Liveness + contact verify</h4>
+        <p>Similar to Privy-RA: liveness plus contact OTP, assuming the existing KTP captured by CE is acceptable. No need to re-collect identity data already on file.</p>
+      </div>
+    </div>
+
+    <h3 style="color: var(--navy); font-size: 18px; margin-bottom: 14px;">UNV → up</h3>
+    <div class="recovery-grid">
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">UNV (WNA)</span><span class="arrow">→</span><span class="to">VUT</span>
+        </div>
+        <h4>KITAS path</h4>
+        <p>Foreign citizens cannot become VT. They <em>can</em> reach VUT by submitting:</p>
+        <ul>
+          <li>KITAS</li>
+          <li>Passport</li>
+          <li>Selfie</li>
+          <li>Certificate of Employment (COE)</li>
+        </ul>
+        <p style="margin-top:8px;">Manual eyeballing by the verifier team.</p>
+      </div>
+
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">UNV (WNI, non-Indo region)</span><span class="arrow">→</span><span class="to">VT</span>
+        </div>
+        <h4>Switch region first</h4>
+        <p>This UNV type can become VT — but the user must first change their region from non-Indonesia back to Indonesia, then proceed through the standard mobile VT flow.</p>
+      </div>
+
+      <div class="recovery">
+        <div class="recovery-header">
+          <span class="from">UNV (downgraded for fraud)</span><span class="arrow">→</span><span class="to">VT/VUT</span>
+        </div>
+        <h4>Re-register from scratch</h4>
+        <p>The path back is to register from scratch and prove the new submission isn't a fake. No shortcut.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Status changes -->
+<section id="contact-changes">
+  <div class="container">
+    <div class="section-eyebrow">Lifecycle</div>
+    <h2>How Contact Status Changes Over Time</h2>
+    <p class="section-lead">Contacts don't stay in one state forever. Phone numbers can be taken over. Emails decay through inactivity. Here are the transitions Privy actually models — and one that's missing.</p>
+
+    <div class="dim-grid">
+      <div class="dim">
+        <h4><span class="dim-icon">📱</span> Phone: verified → unverified</h4>
+        <div class="dim-sub">Two known triggers</div>
+        <ul style="padding-left: 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.7; margin-bottom: 8px;">
+          <li><strong>Takeover:</strong> in Indonesia, unused phone numbers are recycled every 6 months. If a different person OTPs successfully on the number, ownership transfers to them. Privy intentionally allows this.</li>
+          <li><strong>2-year inactivity:</strong> no OTP activity for 2 years and the number is automatically demoted to unverified. To reactivate, the user simply confirms in settings — no fresh OTP required.</li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">✉️</span> Email: verified → unverified</h4>
+        <div class="dim-sub">One trigger only</div>
+        <ul style="padding-left: 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.7; margin-bottom: 8px;">
+          <li><strong>2-year inactivity:</strong> same as phone — demoted, reactivated by confirmation.</li>
+          <li>No takeover case for emails — emails aren't recycled.</li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">🔌</span> The OTP-API gap</h4>
+        <div class="dim-sub">Currently not counted as verified — but should be</div>
+        <p style="color: var(--text-2); font-size: 13.5px; line-height: 1.6;">
+          When merchants use Privy's OTP API to verify a contact, the OTP <em>is</em> being sent and validated by Privy — but Privy doesn't log it as a verified contact today. Glacier (Privy's core) doesn't record these. <strong>Fix:</strong> sync OTP API logs from Glacier so these contacts get marked verified.
+        </p>
+      </div>
+
+      <div class="dim">
+        <h4><span class="dim-icon">↻</span> Reactivation after 2-yr decay</h4>
+        <div class="dim-sub">No re-OTP needed</div>
+        <p style="color: var(--text-2); font-size: 13.5px; line-height: 1.6;">
+          Both phone and email become "unverified" after 2 years of OTP inactivity, but a simple confirm-in-settings flips them back to verified. This is intentional — friction is reserved for genuine ownership change.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Issues -->
+<section id="issues">
+  <div class="container">
+    <div class="section-eyebrow">Known issues</div>
+    <h2>The Multiple Verified Contacts Problem</h2>
+    <p class="section-lead">A historic design choice (now being corrected) caused 500 users to share emails across two different Privy IDs.</p>
+
+    <div class="issue">
+      <h4>Bug: personal account creation didn't check the enterprise email database</h4>
+      <p>When the enterprise side onboarded an employee, Privy didn't capture the employee's work email — and the user had to manually update it via the enterprise menu. That left a gap. The personal-account creation flow checked only the personal database, not the enterprise database, when validating an email.</p>
+      <div class="ex">
+Frans (employee at PT Privy) → enterprise account uses france.gmail.com → Privy ID 123<br>
+Kenny → creates a new personal account with france.gmail.com → OTP succeeds → Privy ID 456<br>
+Two different Privy IDs sharing one email.
+      </div>
+      <p style="margin-top: 12px;">
+        <strong>Scope:</strong> ~500 users found in this state across the user base. Rare because the new owner has to actually receive and verify the email OTP — but it happens.
+      </p>
+      <span class="fix-tag">FIXED: AI now checks the personal database when adding any new email</span>
+    </div>
+  </div>
+</section>
+
+<!-- Initiatives -->
+<section id="initiatives">
+  <div class="container">
+    <div class="section-eyebrow">Strategy</div>
+    <h2>The Three Strategic Pillars</h2>
+    <p class="section-lead">The product team's near-term focus, in priority order. Each pillar has multiple concrete initiatives.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">PILLAR 01</div>
+        <h3>Grow VT</h3>
+        <p>Upgrade VUT users to VT by tailoring the reverification flow to where the user came from.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">PILLAR 02</div>
+        <h3>Grow Verified Contacts</h3>
+        <p>Increase the number of users with a Privy-OTP-verified phone or email — using behaviour, log syncing, and telco checks.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">PILLAR 03</div>
+        <h3>Grow Digital ID Adoption</h3>
+        <p>Make it dramatically easier for merchants to use Privy Digital ID instead of running their own KTP, liveness and Dukcapil flows.</p>
+      </div>
+    </div>
+
+    <!-- Initiative 1 -->
+    <div class="initiative">
+      <div class="initiative-header">
+        <span class="pn">1</span>
+        <h3>Pillar 01 · Grow VT — VUT to VT upgrade paths</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>Privy as RA · already eyeballed</h5>
+        <p>Technically can be promoted to VT directly. Then prompt the user for contact OTP. (Even without the OTP, VT promotion is feasible because VT lives at the certificate layer, not the contact layer — but the team agrees: pair the promotion with a contact verify.)</p>
+
+        <h5>Privy as RA · not yet eyeballed</h5>
+        <p>Run a background OCR check first. If OCR succeeds, eyeballing isn't required. If OCR fails, prompt the user to re-upload their KTP.</p>
+
+        <h5>Merchant as RA</h5>
+        <p>Sequence the spend: OCR first → verifier (eyeballing) → only then hit Dukcapil. Each Dukcapil hit costs Rp 4,000, so cheap checks run before expensive ones.</p>
+
+        <div class="approach-grid">
+          <div class="approach">
+            <h6>Reverification flow re-design</h6>
+            <p>Today's reverify is too close to a full re-registration. Future: enter the flow → Privy detects existing user → challenge with liveness → confirm contact via OTP. Drop redundant KTP/OCR steps when data already exists.</p>
+          </div>
+          <div class="approach">
+            <h6>OCR-on-demand for KTP</h6>
+            <p>If Merchant-RA already sent a KTP image, OCR it on demand instead of re-asking the user. Re-prompt only if the image fails OCR. Same approach applies to Privy-RA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Initiative 2 -->
+    <div class="initiative">
+      <div class="initiative-header">
+        <span class="pn">2</span>
+        <h3>Pillar 02 · Grow Verified Contacts</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>Behavioural inference</h5>
+        <p>If the same email/phone shows up across multiple Merchant-RA clients (e.g. Kredivo, Indodana, Kredit Pintar — all loan products), confidence rises that the contact really belongs to the user. Treat it as verified, given a threshold (e.g. minimum N merchants, sufficiently recent registration date).</p>
+
+        <h5>Sync OTP logs from Glacier</h5>
+        <p>Privy's OTP API used by merchants already runs OTP through Privy — but the verification isn't currently logged as "verified" because Glacier (the core) doesn't record it. Sync those logs and credit the contact as verified.</p>
+
+        <h5>Telco background check via NIK</h5>
+        <p>Send NIK + phone number to the cellular operator. Operator returns match / no-match against the SIM registration. A match counts as verification of the phone-NIK linkage.</p>
+      </div>
+    </div>
+
+    <!-- Initiative 3 -->
+    <div class="initiative">
+      <div class="initiative-header">
+        <span class="pn">3</span>
+        <h3>Pillar 03 · Grow Digital ID adoption — Login & Data-Sharing redesign</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>Where today's flow falls short</h5>
+        <p>Today: merchant onboarding flow asks for Privy ID → user is bounced to the Privy app → user consents to data sharing → Privy sends data to merchant. Adoption is low because the user must download the Privy app, then re-verify if they aren't VT — long, friction-heavy.</p>
+        <p>Alternative #2 today: SSO QR code flow ("Login with Privy" on Kompas, Tempo). Same blocker: must use the Privy app.</p>
+
+        <h5>The four proposed login modes</h5>
+        <div class="approach-grid">
+          <div class="approach">
+            <h6>① Login with Email or Phone</h6>
+            <p>For VT users with active contact. Input contact → OTP → share data with partner. If the contact is currently "unverified" purely due to 2-year inactivity, the OTP success automatically reactivates it. Doesn't work for taken-over numbers.</p>
+          </div>
+          <div class="approach">
+            <h6>② Login with NIK + OTP <span class="pill">Digital ID v2</span></h6>
+            <p>For flows where the merchant needs the KTP image. User inputs NIK; OTP fires to the verified contact (or unverified-but-still-OK due to inactivity).</p>
+          </div>
+          <div class="approach">
+            <h6>③ Login with NIK + Liveness + Face Verify (web)</h6>
+            <p>Fallback when there's no verified contact at all. Web liveness + face verify against Privy's stored face. KTP image is required.</p>
+          </div>
+          <div class="approach">
+            <h6>④ Login with NIK + Liveness (no KTP) <span class="pill">Digital ID v2</span></h6>
+            <p>For merchants who don't need the KTP image. Broader user base reachable. Limited initially to Privy-as-RA users — face compare needs a reliable reference image, which Merchant-RA users may not have.</p>
+          </div>
+        </div>
+
+        <h5>Naming convention</h5>
+        <p style="margin-bottom: 6px;"><span class="pill">Digital ID v2</span> = NIK + Liveness + OTP (the lighter, web-first login modes above)</p>
+        <p><span class="pill">Digital ID v3</span> = embedded inside merchant onboarding. The merchant flow itself asks the user "do you want to use Privy prefill?" → with consent, Privy prefills verified data into the merchant form. If the user isn't verified at Privy, they fall through to manual registration.</p>
+      </div>
+    </div>
+
+    <!-- Initiative 4 - NFC -->
+    <div class="initiative">
+      <div class="initiative-header">
+        <span class="pn">★</span>
+        <h3>Cross-cutting bet · NFC SDK proposal to government</h3>
+      </div>
+      <div class="initiative-body">
+        <p>Today the NFC SDK on KTPs returns only a boolean: "tap detected, yes or no". The actual chip data is encrypted and inaccessible to Privy. The team wants to propose to the government that Privy be allowed to read NFC KTP data.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> NFC data is input directly by Dukcapil, so it's the most accurate source available. If Privy can read it, OCR and KTP photo upload can be replaced with an NFC tap — faster, more accurate, harder to spoof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Glossary -->
+<section id="glossary">
+  <div class="container">
+    <div class="section-eyebrow">Reference</div>
+    <h2>Glossary</h2>
+    <p class="section-lead">Indonesian terms and Privy-specific jargon used throughout the transcripts.</p>
+
+    <dl class="glossary">
+      <div class="glossary-item"><dt>VT — Verified Trusted</dt><dd>Top trust tier. Green checkmark in UI. Level 2 cert from KomDigi.</dd></div>
+      <div class="glossary-item"><dt>VUT — Verified Untrusted</dt><dd>Mid trust tier. Grey checkmark. Level 2 cert. Identity exists but at least one Privy-side check is missing or third-party.</dd></div>
+      <div class="glossary-item"><dt>UNV — Unverified</dt><dd>Lowest tier. No identity verification. Level 1 cert from Entrust (Privy-owned).</dd></div>
+      <div class="glossary-item"><dt>KTP <span class="original">(Kartu Tanda Penduduk)</span></dt><dd>Indonesian national ID card.</dd></div>
+      <div class="glossary-item"><dt>NIK <span class="original">(Nomor Induk Kependudukan)</span></dt><dd>The unique national ID number printed on a KTP.</dd></div>
+      <div class="glossary-item"><dt>Dukcapil <span class="original">(Dinas Kependudukan dan Pencatatan Sipil)</span></dt><dd>Indonesia's civil registry. Privy validates identity data against it. Each lookup costs Rp 4,000.</dd></div>
+      <div class="glossary-item"><dt>Eyeballing</dt><dd>Privy's manual human review of submitted identity data. Decides whether a user passes to VT or falls to VUT.</dd></div>
+      <div class="glossary-item"><dt>RA — Registered Authority</dt><dd>The party performing the demographic + biometric checks. Either Privy or the merchant.</dd></div>
+      <div class="glossary-item"><dt>CE — Customer Excellence</dt><dd>Privy's helpdesk / customer service team. Can create accounts on a user's behalf via Adunara.</dd></div>
+      <div class="glossary-item"><dt>Adunara</dt><dd>Privy's internal app used by the CE team for account creation and management.</dd></div>
+      <div class="glossary-item"><dt>Glacier</dt><dd>One of Privy's backend core systems. Houses the OTP API logs that today aren't synced to the contact-status system.</dd></div>
+      <div class="glossary-item"><dt>FL — Force Lockout</dt><dd>A label, not really an origin source. Tags a user who hasn't been verified through Privy's mobile app (e.g. registered via API). When that user opens the Privy mobile app, they're marked VUT FL or UNV FL and pushed into the reverification flow. Never paired with VT.</dd></div>
+      <div class="glossary-item"><dt>WNA <span class="original">(Warga Negara Asing)</span></dt><dd>Foreign citizen. Cannot become VT. Can reach VUT via KITAS + passport + selfie + COE.</dd></div>
+      <div class="glossary-item"><dt>WNI <span class="original">(Warga Negara Indonesia)</span></dt><dd>Indonesian citizen.</dd></div>
+      <div class="glossary-item"><dt>KITAS</dt><dd>Indonesia's limited-stay permit for foreigners. Used in WNA → VUT recovery.</dd></div>
+      <div class="glossary-item"><dt>COE — Certificate of Employment</dt><dd>Required document for WNA users seeking VUT status.</dd></div>
+      <div class="glossary-item"><dt>OTP — One-Time Password</dt><dd>Used to verify ownership of an email or phone number.</dd></div>
+      <div class="glossary-item"><dt>OCR — Optical Character Recognition</dt><dd>Reads fields from a KTP image. "On-demand OCR" = run OCR on an existing image instead of asking the user to upload again.</dd></div>
+      <div class="glossary-item"><dt>NFC — Near-Field Communication</dt><dd>Tap-based read of the KTP chip. Today only returns a boolean; data is encrypted.</dd></div>
+      <div class="glossary-item"><dt>Liveness</dt><dd>Anti-spoofing check that confirms a real human is in front of the camera (not a photo or video).</dd></div>
+      <div class="glossary-item"><dt>Face compare</dt><dd>Match selfie image against KTP photo (or stored Privy reference photo).</dd></div>
+      <div class="glossary-item"><dt>KomDigi</dt><dd>Certificate authority for Privy's Level 2 personal certificates.</dd></div>
+      <div class="glossary-item"><dt>Entrust</dt><dd>Certificate authority for the Level 1 cert. Privy holds this cert and uses it on behalf of UNV signers.</dd></div>
+      <div class="glossary-item"><dt>Sertifikat Terafiliasi / EA Cert</dt><dd>Affiliated certificate, also called Employee Account cert. Demonstrates affiliation with an enterprise.</dd></div>
+      <div class="glossary-item"><dt>Reverification</dt><dd>The flow VUT users go through to upgrade to VT. Today nearly identical to a fresh registration; targeted for redesign.</dd></div>
+      <div class="glossary-item"><dt>Digital ID v2</dt><dd>Future product: NIK + liveness + OTP login mode for merchants.</dd></div>
+      <div class="glossary-item"><dt>Digital ID v3</dt><dd>Future product: Privy verification embedded directly in merchant onboarding (with consent + prefill).</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Privy ID & Privy Digital ID — Internal Reference · Compiled from 4 working sessions, April 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab-group').forEach(group => {
+    const tabs = group.querySelectorAll('.tab');
+    const panels = group.querySelectorAll('.tab-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        group.querySelector('#' + target).classList.add('active');
+      });
+    });
+  });
+
+  // Smooth scroll offset for sticky nav
+  document.querySelectorAll('nav.sticky a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        const offset = 64;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
